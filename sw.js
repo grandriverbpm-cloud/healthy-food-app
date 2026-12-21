@@ -1,7 +1,7 @@
-const CACHE = 'ri-ri-food-v1.9';
+const CACHE = 'ri-ri-food-v2.0';
 const ROOT = new URL('./', self.registration.scope);
 const SHELL = new URL('index.html', ROOT).href;
-const ASSETS = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png','nutrition17.js'].map(path => new URL(path, ROOT).href);
+const ASSETS = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png','nutrition17.js','meals20.js'].map(path => new URL(path, ROOT).href);
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);

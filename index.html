@@ -124,6 +124,10 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.7}
 .meal-photo{aspect-ratio:2/1;background-color:#e1e9da;background-repeat:no-repeat;display:block;width:100%}
 .meal-finished{background-size:200% 300%;background-position:100% 100%}
 .meal-out{background-size:200% 200%}
+.meal-out-v20{aspect-ratio:4/3}
+.meal-pending{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:var(--muted);background:#eef3e9}
+.meal-pending span{font-size:36px}.meal-pending small{font-size:12px}
+.lesson-photo[hidden]{display:none}
 .meal-card h2{font-size:21px;margin:0 0 10px}
 .meal-card .lesson-open{display:flex;width:100%;margin:12px 0}
 .meal-example{font-size:14px;font-weight:750;color:var(--green)}
@@ -290,7 +294,7 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.7}
     <button type="button" data-route="planner"><span aria-hidden="true">▦</span><strong>週菜單</strong></button>
     <button type="button" data-route="shopping"><span aria-hidden="true">🛒</span><strong>購物清單</strong></button>
   </nav>
-  <p class="home-note">V1.9 · 餐點圖片為 AI 生成情境示意</p>
+  <p class="home-note">V2.0 · 96 種餐點 · 圖片為 AI 生成情境示意</p>
 </section>
 <section id="content" hidden>
   <div class="pagebar">
@@ -364,7 +368,7 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.7}
   <small>食材依人數自動換算</small>
 </div>
 <div id="items" class="grid" aria-live="polite"></div>
-  <footer>本版提供 24 道食譜（均附成品照與料理圖解）與 24 則外食搭配照片示範。營養為食材估算，不是每日攝取目標或店家官方標示；實際值會因品牌、份量、配料、湯汁及烹調而異。食物過敏、慢性病或特殊飲食需求請依個別情況調整。<br><a href="https://fdc.nal.usda.gov/download-datasets/" target="_blank" rel="noopener noreferrer">營養資料來源：USDA FoodData Central（SR28）</a> <br><a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures" target="_blank" rel="noopener noreferrer">烹調安全溫度參考（FoodSafety.gov）</a></footer>
+  <footer>本版提供 48 道食譜與 48 則外食搭配示範。餐點照片及料理圖解為 AI 情境示意；實際作法以文字食譜為準。營養為食材估算，不是每日攝取目標或店家官方標示；實際值會因品牌、份量、配料、湯汁及烹調而異。食物過敏、慢性病或特殊飲食需求請依個別情況調整。<br><a href="https://fdc.nal.usda.gov/download-datasets/" target="_blank" rel="noopener noreferrer">營養資料來源：USDA FoodData Central（SR28）</a> <br><a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures" target="_blank" rel="noopener noreferrer">烹調安全溫度參考（FoodSafety.gov）</a></footer>
 </section>
 </main>
 <dialog id="planPicker" class="week-dialog" aria-labelledby="planPickerTitle">
@@ -387,6 +391,7 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.7}
 </dialog>
 
 <script src="./nutrition17.js"></script>
+<script src="./meals20.js"></script>
 <script>
 const recipes=[
 {meal:'早餐',name:'雞蛋蔬菜吐司',icon:'🥪',time:12,ingredients:['全麥吐司 2 片','雞蛋 1 顆','生菜 2 片','番茄 2 片','食用油 1 茶匙'],steps:['洗淨生菜與番茄，番茄切片。','平底鍋加油，將雞蛋煎至全熟。','吐司烤至微酥。','依序夾入生菜、番茄和雞蛋。'],note:'含蛋白質與蔬菜；可搭配無糖豆漿。'},
@@ -423,11 +428,20 @@ const eating={
 
 const moreEating={"早餐":[{"name":"飯糰攤","icon":"🍙","tip":"選飯糰搭配茶葉蛋或豆漿；可詢問能否加青菜、少放油條。"},{"name":"蛋餅店","icon":"🥚","tip":"蔬菜蛋餅搭配無糖豆漿或鮮奶，醬料另放。"},{"name":"包子饅頭店","icon":"🥟","tip":"饅頭或菜包配雞蛋、無糖豆漿；依食量搭配。"},{"name":"粥品店","icon":"🍚","tip":"雞肉粥或蔬菜粥，加一份蛋或豆腐；可選原味少調味。"},{"name":"咖啡店","icon":"☕","tip":"蛋、起司或雞肉三明治，搭配鮮奶或無糖飲料。"},{"name":"傳統豆漿店","icon":"🥛","tip":"燒餅夾蛋、鹹豆漿或無糖豆漿，依口味搭配。"}],"午餐":[{"name":"健康餐盒","icon":"🍱","tip":"選雞肉、魚、豆腐或蛋的餐盒，搭配蔬菜及米飯。"},{"name":"滷味店","icon":"🍢","tip":"搭配豆腐、雞肉、青菜與麵或冬粉；滷汁、辣油可另外拿。"},{"name":"水餃店","icon":"🥟","tip":"水餃搭配燙青菜及蛋花湯或豆腐；依食量選擇。"},{"name":"日式定食","icon":"🍣","tip":"烤魚或雞肉定食，搭配飯、蔬菜與湯。"},{"name":"越南河粉店","icon":"🍜","tip":"牛肉或雞肉河粉搭配蔬菜，醬料可自己調整。"},{"name":"素食餐館","icon":"🥬","tip":"挑選豆腐、豆類或蛋奶素品項與兩樣蔬菜，搭配主食。"}],"晚餐":[{"name":"小火鍋","icon":"🍲","tip":"選蔬菜、豆腐、肉片及飯或麵；湯底與醬料依口味適量。"},{"name":"日式丼飯店","icon":"🍚","tip":"親子丼、魚肉丼或牛肉丼，另加沙拉或燙青菜。"},{"name":"居家型自助餐","icon":"🥗","tip":"搭配蒸蛋、豆腐或魚肉、兩樣蔬菜和米飯。"},{"name":"台式熱炒店","icon":"🥢","tip":"和家人分享清炒青菜、蒸魚、豆腐或瘦肉，搭配米飯。"},{"name":"關東煮","icon":"🍢","tip":"挑蔬菜、豆腐、雞蛋，另搭地瓜、飯糰或麵等主食。"},{"name":"牛肉麵店","icon":"🍜","tip":"牛肉湯麵搭配燙青菜、豆乾或蛋；湯可依口味飲用。"}]};
 for(const mealName of Object.keys(moreEating))eating[mealName].push(...moreEating[mealName]);
+// Append without changing previously saved meal IDs or recipe indices.
+recipes.push(...meals20.recipes);
+for(const name of Object.keys(meals20.eating))eating[name].push(...meals20.eating[name]);
+Object.assign(nutrition17.profiles,meals20.profiles);
+Object.assign(nutrition17.cook,meals20.nutritionCook);
+Object.assign(nutrition17.out,meals20.nutritionOut);
+// Replaced by verified assets during the release build.
+const readyAssets20=new Set(["lessons/tuna-sandwich.webp","lessons/chicken-wrap.webp","lessons/pumpkin-congee.webp","lessons/chickpea-toast.webp","lessons/salmon-rice-breakfast.webp","lessons/banana-pancake.webp","lessons/shrimp-noodles.webp","lessons/tofu-scramble.webp","lessons/tofu-sesame.webp","lessons/mackerel-rice.webp","lessons/pork-mushroom.webp","lessons/salmon-potato.webp","lessons/basil-chicken.webp","lessons/shrimp-vermicelli.webp","lessons/steamed-seabass.webp","lessons/pork-patty.webp","lessons/chicken-curry.webp","lessons/chicken-cabbage-wrap.webp","lessons/miso-chicken.webp","lessons/beef-bibimbap.webp","dining/breakfast-c.webp","dining/dinner-c.webp","dining/lunch-c.webp","lessons/beef-tomato.webp","lessons/egg-tofu.webp","dining/dinner-d.webp","dining/lunch-d.webp","lessons/chickpea-pumpkin.webp","lessons/yam-pancake.webp","dining/breakfast-d.webp"]);
 
 function suggestedMeal(){const h=new Date().getHours();return h>=5&&h<11?'早餐':h>=11&&h<17?'午餐':'晚餐'}
 let mode='cook',meal=suggestedMeal(),route='home',manualMeal=false,randomPick=null;
 const byId=id=>document.getElementById(id);
 const finishedPhotos = {"雞蛋蔬菜吐司":"lessons/egg-toast.webp","香蕉燕麥優格杯":"lessons/banana-yogurt.webp","地瓜雞蛋豆漿組":"lessons/sweet-potato-set.webp","蔬菜起司蛋餅":"lessons/cheese-omelet.webp","菠菜蘑菇炒蛋":"lessons/spinach-eggs.webp","雞肉蔬菜粥":"lessons/chicken-congee.webp","芝麻香蕉燕麥粥":"lessons/sesame-oats.webp","鮪魚毛豆飯糰":"lessons/tuna-riceball.webp","雞肉蔬菜飯":"lessons/chicken-rice.webp","薑燒豬肉蔬菜飯":"lessons/ginger-pork.webp","彩椒豆腐飯":"lessons/pepper-tofu.webp","蔥薑蒸魚便當":"lessons/steamed-fish.webp","香菇毛豆拌飯":"lessons/mushroom-rice.webp","番茄鷹嘴豆咖哩":"lessons/chickpea-curry.webp","雞絲芝麻拌麵":"lessons/sesame-noodles.webp","豆腐菇菇湯":"lessons/tofu-soup.webp","鮭魚蔬菜盤":"lessons/salmon-plate.webp","蛤蜊蔬菜蒸蛋":"lessons/clam-egg.webp","蝦仁花椰菜炒飯":"lessons/shrimp-fried-rice.webp","青椒洋蔥炒牛肉":"lessons/beef-pepper.webp","雞肉蔬菜湯麵":"lessons/chicken-noodle-soup.webp","番茄豆腐燉菜":"lessons/tomato-tofu-stew.webp","香菇高麗菜蒸雞":"lessons/shiitake-steamed-chicken.webp","番茄炒蛋便當":"tomato-egg-steps-v15.webp"};
+Object.assign(finishedPhotos,meals20.photos);
 let servings=1;
 try{const n=Number(localStorage.getItem('riri.servings'));if(Number.isInteger(n)&&n>=1&&n<=6)servings=n}catch(_){}
 byId('servings').value=String(servings);
@@ -441,10 +455,18 @@ function scaleIngredient(value,n){
 }
 const photoObserver='IntersectionObserver' in window?new IntersectionObserver((entries)=>{for(const x of entries)if(x.isIntersecting){loadPhoto(x.target);photoObserver.unobserve(x.target)}},{rootMargin:'180px'}):null;
 function loadPhoto(el){if(el.dataset.src){el.style.backgroundImage='url("'+el.dataset.src+'")';delete el.dataset.src}}
+function photoPath(x,kind,cardMeal){
+  if(kind==='cook')return finishedPhotos[x.name];
+  const group={早餐:'breakfast',午餐:'lunch',晚餐:'dinner'}[cardMeal],index=eating[cardMeal].indexOf(x);
+  return 'dining/'+group+'-'+['a','b','c','d'][Math.floor(index/4)]+'.webp';
+}
+function photoIsReady(x,kind,cardMeal){return !x.newMeal||readyAssets20.has(photoPath(x,kind,cardMeal))}
 function photoHTML(x,kind,cardMeal){
-  if(kind==='cook')return '<div class="meal-photo meal-finished" role="img" aria-label="'+x.name+'成品示意" data-src="./'+finishedPhotos[x.name]+'"></div>';
-  const group={早餐:'breakfast',午餐:'lunch',晚餐:'dinner'}[cardMeal],index=eating[cardMeal].indexOf(x),tile=index%4;
-  return '<div class="meal-photo meal-out" role="img" aria-label="'+x.name+'餐點搭配示意" data-src="./dining/'+group+'-'+(index<4?'a':'b')+'.webp" style="background-position:'+(tile%2?100:0)+'% '+(tile>=2?100:0)+'%"></div>';
+  const path=photoPath(x,kind,cardMeal);
+  if(!photoIsReady(x,kind,cardMeal))return '<div class="meal-photo meal-pending"><span aria-hidden="true">'+x.icon+'</span><small>照片待補</small></div>';
+  if(kind==='cook')return '<div class="meal-photo meal-finished" role="img" aria-label="'+x.name+'成品示意" data-src="./'+path+'"></div>';
+  const tile=eating[cardMeal].indexOf(x)%4;
+  return '<div class="meal-photo meal-out'+(x.newMeal?' meal-out-v20':'')+'" role="img" aria-label="'+x.name+'餐點搭配示意" data-src="./'+path+'" style="background-position:'+(tile%2?100:0)+'% '+(tile>=2?100:0)+'%"></div>';
 }
 function estimate(items,count){
   return Array.from({length:5},(_,i)=>items.reduce((sum,[key,grams])=>sum+nutrition17.profiles[key][3+i]*grams*count/100,0));
@@ -459,8 +481,8 @@ function nutritionHTML(x,kind,cardMeal,cardId,portionCount=servings){
   const items=cooking?data:data[1],m=nutrientText(estimate(items,1)),labels=['熱量','蛋白質','碳水化合物','脂肪','膳食纖維'],units=['kcal','g','g','g','g'];
   const cells=m.map((v,i)=>'<div class="nutrient"><small>'+labels[i]+'</small><strong>'+v+' <span>'+units[i]+'</span></strong></div>').join('');
   const total=cooking&&portionCount>1?'<p class="nutrition-total"><strong>'+portionCount+' 人份合計（約）</strong><br>'+nutrientText(estimate(items,portionCount)).map((v,i)=>labels[i]+' '+v+' '+units[i]).join(' · ')+'</p>':'';
-  const rows=items.map(([key,g])=>{const p=nutrition17.profiles[key];return '<li>'+p[0]+' '+g+' g <small>· SR28 '+p[1]+'</small></li>'}).join('');
-  return '<section class="nutrition" aria-label="營養估算"><h3>營養估算 <small>每 1 人份 · 約</small></h3><div class="nutrient-grid">'+cells+'</div>'+total+'<details class="nutrition-source" data-key="'+cardId+'-nutrition"><summary>估算份量與資料來源</summary><p>以食材可食重量及 USDA SR28 每 100 g 數值計算。部分品項以相近食物代估；油量、杯碗及顆數為參考重量，未計未列出的醬料、湯汁及調味品。</p><ul>'+rows+'</ul><a href="https://fdc.nal.usda.gov/download-datasets/" target="_blank" rel="noopener noreferrer">USDA FoodData Central · SR28 原始資料</a><p>僅為搭配示例的估算，不代表個人需要的攝取量。實際食材與份量不同，數值也會不同。</p></details></section>';
+  const rows=items.map(([key,g])=>{const p=nutrition17.profiles[key];return '<li>'+p[0]+' '+g+' g <small>· USDA NDB '+p[1]+'</small></li>'}).join('');
+  return '<section class="nutrition" aria-label="營養估算"><h3>營養估算 <small>每 1 人份 · 約</small></h3><div class="nutrient-grid">'+cells+'</div>'+total+'<details class="nutrition-source" data-key="'+cardId+'-nutrition"><summary>估算份量與資料來源</summary><p>以食材可食重量及 USDA SR28／SR Legacy 每 100 g 數值計算。部分品項以相近食物代估；油量、杯碗及顆數為參考重量，未計未列出的醬料、湯汁及調味品。</p><ul>'+rows+'</ul><a href="https://fdc.nal.usda.gov/download-datasets/" target="_blank" rel="noopener noreferrer">USDA FoodData Central · SR28／SR Legacy 原始資料</a><p>僅為搭配示例的估算，不代表個人需要的攝取量。實際食材與份量不同，數值也會不同。</p></details></section>';
 }
 byId('servings').onchange=()=>{
   const v=Number(byId('servings').value);if(!Number.isInteger(v)||v<1||v>6)return;
@@ -481,6 +503,7 @@ const groups=[
  {name:'主食與水果',items:['全麥吐司','吐司','白米飯','糙米飯','麵條','燕麥','地瓜','蛋餅皮','香蕉']},
  {name:'奶類、飲品與調味',items:['原味優格','無糖豆漿','鮮奶','起司','堅果','芝麻粉','芝麻醬','海苔','咖哩粉']}
 ];
+meals20.extraGroups.forEach((items,i)=>groups[i].items.push(...items));
 const foodNames=groups.flatMap(g=>g.items);
 const aliases={
  '雞蛋':['蛋','雞蛋','全蛋'],'雞胸肉':['雞胸','雞肉','雞胸肉','雞絲'],'雞腿肉':['雞腿','雞肉','雞腿肉','去骨雞腿'],
@@ -495,6 +518,7 @@ const aliases={
  '無糖豆漿':['豆漿','豆奶'],'鮮奶':['牛奶','乳品'],'起司':['乳酪','芝士'],'堅果':['杏仁','核桃'],'芝麻粉':['黑芝麻粉','芝麻','黑芝麻'],
  '芝麻醬':['芝麻','麻醬'],'海苔':['紫菜'],'咖哩粉':['咖哩','咖喱']
 };
+Object.assign(aliases,meals20.extraAliases);
 // Each group equals one required ingredient. Explicit alternatives reflect the original recipe,
 // except generic vegetables/toast where specific compatible varieties are allowed.
 const anyGreens=['青菜','青江菜','小白菜','菠菜'];
@@ -524,6 +548,7 @@ const required={
  '番茄豆腐燉菜':['板豆腐','番茄','洋蔥','高麗菜','白米飯'],
  '香菇高麗菜蒸雞':['雞腿肉','香菇','高麗菜','薑','白米飯']
 };
+Object.assign(required,meals20.required);
 function normalizeText(text){return String(text??'').normalize('NFKC').toLowerCase().replace(/蕃茄/g,'番茄').replace(/\s+/g,'')}
 function queryTerms(q){return String(q).normalize('NFKC').toLowerCase().split(/[\s、，,；;／/＋+]+/).map(normalizeText).filter(Boolean)}
 function foodMatches(name,q){const hay=normalizeText([name,...(aliases[name]||[])].join(' '));return queryTerms(q).every(term=>hay.includes(term))}
@@ -580,7 +605,7 @@ function renderCard(c,portionCount=servings,withPlan=true){
  const x=c.item,cooking=c.kind==='cook',example=typeof nutrition17!=='undefined'&&!cooking?nutrition17.out[c.meal+'|'+x.name]?.[0]:'';
  return '<article class="card meal-card" data-card-id="'+esc(c.id)+'"><div class="meal-visual">'+photoHTML(x,c.kind,c.meal)+favoriteHTML(c)+'</div><div class="meal-card-body"><p class="card-meal">'+c.meal+' · '+(cooking?'自己煮':'外面買')+'</p><h2>'+x.name+'</h2>'+
  (c.match?matchHTML(c.match):'')+
- (cooking?'<span class="tag">約 '+x.time+' 分鐘</span><button class="lesson-open" type="button" data-lesson="'+c.index+'">▶ 播放料理圖解</button>':
+ (cooking?'<span class="tag">約 '+x.time+' 分鐘</span><button class="lesson-open" type="button" data-lesson="'+c.index+'">▶ '+(photoIsReady(x,c.kind,c.meal)?'播放料理圖解':'播放料理步驟')+'</button>':
  '<p class="meal-example">'+(example||'搭配示範')+'</p><p>'+x.tip+'</p>')+
  (withPlan?'<button type="button" class="plan-add" data-plan-add="'+esc(c.id)+'">＋ 加入週菜單</button>':'')+
  nutritionHTML(x,c.kind,c.meal,c.id,portionCount)+
@@ -777,6 +802,7 @@ const groceryMeta={
  '熟鷹嘴豆':['熟鷹嘴豆','鷹嘴豆'],'咖哩粉':['咖哩粉','咖哩粉'],'麵條':['麵條','麵條'],'小黃瓜':['小黃瓜','小黃瓜'],'芝麻醬':['芝麻醬','芝麻醬'],'蛤蜊':['蛤蜊','蛤蜊'],
  '青菜':['青菜',anyGreens],'蝦仁':['蝦仁','蝦仁'],'牛肉片':['牛肉片','牛肉'],'白菜':['白菜','白菜']
 };
+for(const [name,meta] of Object.entries(meals20.grocery))if(!Object.hasOwn(groceryMeta,name))groceryMeta[name]=meta;
 const shopCategoryNames=['肉、蛋、海鮮與豆類','蔬菜與菇類','主食、水果','奶類、飲品與調味','基本調味與其他'];
 function quantityValue(x){if(x==='半')return .5;if(x.includes('/')){const [a,b]=x.split('/').map(Number);return a/b}return Number(x)}
 function parseIngredient(raw){
@@ -1496,6 +1522,7 @@ window.addEventListener('hashchange',readRoute);readRoute();
     ]
   }
 };
+  Object.assign(mappedLessons,meals20.lessons);
   const tomatoTitles=['準備食材','切番茄、打蛋','先炒雞蛋','炒軟番茄','混合與調味','完成便當'];
   const tomatoDescriptions=['番茄、兩顆雞蛋、油、鹽、熟糙米飯和燙青菜','切塊的番茄與打散的蛋液','鍋中炒至凝固的雞蛋','鍋中炒軟的番茄','番茄與炒蛋一起拌炒','番茄炒蛋搭配熟糙米飯和燙青菜'];
   const tomatoLengths=[7000,7000,11000,9000,10000,7000];
@@ -1525,7 +1552,8 @@ window.addEventListener('hashchange',readRoute);readRoute();
   }
   function loadAsset(){
     const token=++assetToken;
-    assetLoaded=false;photo.style.backgroundImage='none';loadNotice.hidden=false;loadNotice.textContent='載入步驟圖片…';
+    if(!asset){assetLoaded=false;photo.hidden=true;loadNotice.hidden=false;loadNotice.textContent='照片待補；可依下方完整文字步驟料理。';return}
+    photo.hidden=false;assetLoaded=false;photo.style.backgroundImage='none';loadNotice.hidden=false;loadNotice.textContent='載入步驟圖片…';
     const img=new Image();
     img.onload=()=>{if(token!==assetToken)return;assetLoaded=true;photo.style.backgroundImage='url("'+asset+'")';loadNotice.hidden=true};
     img.onerror=()=>{if(token!==assetToken)return;loadNotice.hidden=false;loadNotice.textContent='圖片暫時無法載入，仍可查看文字步驟。重新開啟教學可重試。'};
@@ -1561,7 +1589,7 @@ window.addEventListener('hashchange',readRoute);readRoute();
       const info=mappedLessons[chosen.name];if(!info)return;
       frames=[['準備食材','1 人份：'+chosen.ingredients.join('、')+'。'],...info.frames];
       lengths=frames.map(frame=>Math.max(7000,Math.min(20000,frame[1].length*330+1900)));
-      asset='./'+info.asset;
+      asset=photoIsReady(chosen,'cook',chosen.meal)?'./'+info.asset:'';
     }
     byId('lessonTitle').textContent=chosen.name;displayStep();loadAsset();
     if(!d.open)d.showModal();
