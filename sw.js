@@ -1,7 +1,7 @@
-const CACHE = 'ri-ri-food-v1.6';
+const CACHE = 'ri-ri-food-v1.7';
 const ROOT = new URL('./', self.registration.scope);
 const SHELL = new URL('index.html', ROOT).href;
-const ASSETS = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(path => new URL(path, ROOT).href);
+const ASSETS = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png','nutrition17.js'].map(path => new URL(path, ROOT).href);
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
@@ -30,7 +30,7 @@ self.addEventListener('fetch', event => {
         return (await cache.match(SHELL)) || res;
       } catch (_) { return (await cache.match(SHELL)) || Response.error(); }
     })());
-  } else if ((url.href === new URL('tomato-egg-steps-v15.webp', ROOT).href || (url.pathname.startsWith(new URL('lessons/', ROOT).pathname) && url.pathname.endsWith('.webp')))) {
+  } else if ((url.href === new URL('tomato-egg-steps-v15.webp', ROOT).href || ((url.pathname.startsWith(new URL('lessons/', ROOT).pathname) || url.pathname.startsWith(new URL('dining/', ROOT).pathname)) && url.pathname.endsWith('.webp')))) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       const cached = await cache.match(req);
