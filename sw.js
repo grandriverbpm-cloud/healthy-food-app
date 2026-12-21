@@ -1,4 +1,4 @@
-const CACHE = 'ri-ri-food-v1.3';
+const CACHE = 'ri-ri-food-v1.4';
 const ROOT = new URL('./', self.registration.scope);
 const SHELL = new URL('index.html', ROOT).href;
 const ASSETS = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(path => new URL(path, ROOT).href);
